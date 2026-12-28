@@ -1,7 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://b0labavj2gfsk"]
 
-[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="3_core"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 sky_top_color = Color(0.05, 0.08, 0.16, 1)
@@ -23,51 +26,81 @@ glow_enabled = true
 glow_intensity = 0.85
 fog_enabled = true
 fog_light_color = Color(0.14, 0.24, 0.36, 1)
-fog_density = 0.01
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
 render_priority = 0
 shader = ExtResource("1_metal")
 shader_parameter/base_color = Color(0.14, 0.16, 0.22, 1)
 shader_parameter/trim_color = Color(0.2, 0.85, 1, 1)
+shader_parameter/grid_scale = 0.5
 shader_parameter/trim_strength = 0.6
+shader_parameter/roughness_val = 0.48
 
-[node name="Level01_OuterBreach" type="Node3D"]
+[node name="Level01_OuterBreach" type="Node3D" unique_id=1121591356]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=849372270]
 environment = SubResource("Environment_1")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=697749747]
 transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
 light_color = Color(0.78, 0.92, 1, 1)
 light_energy = 1.2
 shadow_enabled = true
 
-[node name="Citadel" type="Node3D" parent="."]
+[node name="Citadel" type="Node3D" parent="." unique_id=2002321995]
 
-[node name="EntryDeck" type="CSGBox3D" parent="Citadel"]
+[node name="EntryDeck" type="CSGBox3D" parent="Citadel" unique_id=764783776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(14, 1, 14)
 material = SubResource("ShaderMaterial_1")
 
-[node name="CatwalkA" type="CSGBox3D" parent="Citadel"]
+[node name="CatwalkA" type="CSGBox3D" parent="Citadel" unique_id=784889153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -13)
 use_collision = true
 size = Vector3(5, 0.8, 8)
 material = SubResource("ShaderMaterial_1")
 
-[node name="DroneBay" type="CSGBox3D" parent="Citadel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -28)
+[node name="DroneBay" type="CSGBox3D" parent="Citadel" unique_id=1339620100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -28)
 use_collision = true
 size = Vector3(15, 1.2, 14)
 material = SubResource("ShaderMaterial_1")
 
-[node name="ExitDeck" type="CSGBox3D" parent="Citadel"]
+[node name="ExitDeck" type="CSGBox3D" parent="Citadel" unique_id=834254033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -48)
 use_collision = true
 size = Vector3(14, 1.4, 12)
 material = SubResource("ShaderMaterial_1")
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="WallWest" type="CSGBox3D" parent="Citadel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, -24)
+use_collision = true
+size = Vector3(2.5, 16, 66)
+material = SubResource("ShaderMaterial_1")
+
+[node name="WallEast" type="CSGBox3D" parent="Citadel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, -24)
+use_collision = true
+size = Vector3(2.5, 16, 66)
+material = SubResource("ShaderMaterial_1")
+
+[node name="Cores" type="Node3D" parent="."]
+
+[node name="Core1" parent="Cores" instance=ExtResource("3_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -13)
+
+[node name="Core2" parent="Cores" instance=ExtResource("3_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.6, -28)
+
+[node name="Core3" parent="Cores" instance=ExtResource("3_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.6, -28)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("4_cp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -23)
+
+[node name="SectorGate" parent="." instance=ExtResource("5_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -52)
+
+[node name="Player" parent="." unique_id=1457323447 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)
