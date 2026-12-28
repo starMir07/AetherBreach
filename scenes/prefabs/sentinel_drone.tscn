@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_body"]
+radius = 0.65
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hit"]
+radius = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shell"]
+albedo_color = Color(0.16, 0.17, 0.22, 1)
+metallic = 0.75
+roughness = 0.28
+
+[sub_resource type="SphereMesh" id="SphereMesh_hull"]
+radius = 0.58
+height = 1.16
+
+[sub_resource type="BoxMesh" id="BoxMesh_wing"]
+size = Vector3(1.65, 0.12, 0.42)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eye"]
+render_priority = 0
+shader = ExtResource("1_glow")
+shader_parameter/core_color = Color(1, 0.22, 0.18, 1)
+shader_parameter/pulse_speed = 4.2
+shader_parameter/glow_energy = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.22
+height = 0.44
+
+[node name="SentinelDrone" type="CharacterBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_body")
+
+[node name="HitArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+shape = SubResource("SphereShape3D_hit")
+
+[node name="Hull" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_shell")
+mesh = SubResource("SphereMesh_hull")
+
+[node name="Wings" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_shell")
+mesh = SubResource("BoxMesh_wing")
+
+[node name="Eye" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
+material_override = SubResource("ShaderMaterial_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="EyeLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+light_color = Color(1, 0.25, 0.2, 1)
+light_energy = 2.4
+omni_range = 8.0

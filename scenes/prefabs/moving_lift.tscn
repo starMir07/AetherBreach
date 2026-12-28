@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lift"]
+size = Vector3(4.5, 0.6, 4.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lift"]
+render_priority = 0
+shader = ExtResource("1_metal")
+shader_parameter/base_color = Color(0.18, 0.22, 0.28, 1)
+shader_parameter/trim_color = Color(0.24, 0.85, 1, 1)
+shader_parameter/trim_strength = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_lift"]
+size = Vector3(4.5, 0.6, 4.5)
+
+[node name="MovingLift" type="AnimatableBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_lift")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_lift")
+mesh = SubResource("BoxMesh_lift")
