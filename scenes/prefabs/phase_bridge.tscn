@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/phase_hologram.gdshader" id="1_holo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pb"]
+size = Vector3(4, 0.4, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pb"]
+render_priority = 0
+shader = ExtResource("1_holo")
+shader_parameter/holo_color = Color(0.68, 0.34, 1, 1)
+shader_parameter/active_alpha = 0.78
+
+[sub_resource type="BoxMesh" id="BoxMesh_pb"]
+size = Vector3(4, 0.4, 8)
+
+[node name="PhaseBridge" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_pb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_pb")
+mesh = SubResource("BoxMesh_pb")

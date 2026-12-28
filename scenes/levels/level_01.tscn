@@ -86,23 +86,59 @@ use_collision = true
 size = Vector3(2.5, 16, 66)
 material = SubResource("ShaderMaterial_1")
 
-[node name="ArchLeft" type="CSGBox3D" parent="Citadel"]
+[node name="ArchLeft" type="CSGBox3D" parent="Citadel" unique_id=1037003324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4.2, -19.5)
 use_collision = true
 size = Vector3(1.5, 6.2, 1.5)
 material = SubResource("ShaderMaterial_1")
 
-[node name="ArchRight" type="CSGBox3D" parent="Citadel"]
+[node name="ArchRight" type="CSGBox3D" parent="Citadel" unique_id=1807170755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4.2, -19.5)
 use_collision = true
 size = Vector3(1.5, 6.2, 1.5)
 material = SubResource("ShaderMaterial_1")
 
-[node name="ArchBeam" type="CSGBox3D" parent="Citadel"]
+[node name="ArchBeam" type="CSGBox3D" parent="Citadel" unique_id=1671200144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.6, -19.5)
 use_collision = true
 size = Vector3(10.8, 1.3, 1.8)
 material = SubResource("ShaderMaterial_1")
+
+[node name="CatwalkRailWest" type="CSGBox3D" parent="Citadel" unique_id=2065638621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.9, -13)
+use_collision = true
+size = Vector3(0.3, 0.7, 8)
+material = SubResource("ShaderMaterial_1")
+
+[node name="CatwalkRailEast" type="CSGBox3D" parent="Citadel" unique_id=330484717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.9, -13)
+use_collision = true
+size = Vector3(0.3, 0.7, 8)
+material = SubResource("ShaderMaterial_1")
+
+[node name="CoverCrateA" type="CSGBox3D" parent="Citadel" unique_id=1296522768]
+transform = Transform3D(0.96, 0, 0.28, 0, 1, 0, -0.28, 0, 0.96, -3.8, 2.2, -25.5)
+use_collision = true
+size = Vector3(1.6, 1.3, 1.6)
+material = SubResource("ShaderMaterial_1")
+
+[node name="CoverCrateB" type="CSGBox3D" parent="Citadel" unique_id=748952139]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 3.6, 2.3, -31)
+use_collision = true
+size = Vector3(1.8, 1.5, 1.4)
+material = SubResource("ShaderMaterial_1")
+
+[node name="BayLight1" type="OmniLight3D" parent="Citadel" unique_id=1767530255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8, -28)
+light_color = Color(0.32, 0.85, 1, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="BayLight2" type="OmniLight3D" parent="Citadel" unique_id=743104327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, -48)
+light_color = Color(0.45, 0.95, 0.7, 1)
+light_energy = 2.2
+omni_range = 14.0
 
 [node name="Cores" type="Node3D" parent="." unique_id=432443456]
 
@@ -118,7 +154,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.6, -28)
 [node name="Checkpoint1" parent="." unique_id=1243916543 instance=ExtResource("4_cp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -23)
 
-[node name="Drone1" parent="." instance=ExtResource("6_drone")]
+[node name="Drone1" parent="." unique_id=274050173 instance=ExtResource("6_drone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -28)
 
 [node name="SectorGate" parent="." unique_id=1393805826 instance=ExtResource("5_gate")]
