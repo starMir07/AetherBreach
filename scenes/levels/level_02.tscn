@@ -70,6 +70,42 @@ use_collision = true
 size = Vector3(14, 1.4, 12)
 material = SubResource("ShaderMaterial_2")
 
+[node name="WallWest" type="CSGBox3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 6, -24)
+use_collision = true
+size = Vector3(2.5, 18, 66)
+material = SubResource("ShaderMaterial_2")
+
+[node name="WallEast" type="CSGBox3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, -24)
+use_collision = true
+size = Vector3(2.5, 18, 66)
+material = SubResource("ShaderMaterial_2")
+
+[node name="WallSouth" type="CSGBox3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 8)
+use_collision = true
+size = Vector3(30, 18, 2.5)
+material = SubResource("ShaderMaterial_2")
+
+[node name="WallNorth" type="CSGBox3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -56)
+use_collision = true
+size = Vector3(30, 18, 2.5)
+material = SubResource("ShaderMaterial_2")
+
+[node name="RoofBeam1" type="CSGBox3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, -14)
+use_collision = true
+size = Vector3(26, 1.4, 2.2)
+material = SubResource("ShaderMaterial_2")
+
+[node name="RoofBeam2" type="CSGBox3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5, -38)
+use_collision = true
+size = Vector3(26, 1.4, 2.2)
+material = SubResource("ShaderMaterial_2")
+
 [node name="CrateWallA" type="CSGBox3D" parent="Yard" unique_id=922232536]
 transform = Transform3D(0.96, 0, 0.28, 0, 1, 0, -0.28, 0, 0.96, -3.6, 2.8, -22.5)
 use_collision = true
