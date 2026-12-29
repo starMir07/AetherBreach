@@ -94,6 +94,42 @@ light_color = Color(1, 0.9, 0.74, 1)
 light_energy = 1.6
 omni_range = 14.0
 
+[node name="WallWest" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 5, -25)
+use_collision = true
+size = Vector3(2.5, 16, 68)
+material = SubResource("ShaderMaterial_3")
+
+[node name="WallEast" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5, -25)
+use_collision = true
+size = Vector3(2.5, 16, 68)
+material = SubResource("ShaderMaterial_3")
+
+[node name="WallSouth" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+use_collision = true
+size = Vector3(28, 16, 2.5)
+material = SubResource("ShaderMaterial_3")
+
+[node name="WallNorth" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -58)
+use_collision = true
+size = Vector3(28, 16, 2.5)
+material = SubResource("ShaderMaterial_3")
+
+[node name="RoofBeam1" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -14)
+use_collision = true
+size = Vector3(24, 1.4, 2.2)
+material = SubResource("ShaderMaterial_3")
+
+[node name="RoofBeam2" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -38)
+use_collision = true
+size = Vector3(24, 1.4, 2.2)
+material = SubResource("ShaderMaterial_3")
+
 [node name="PhaseBridge1" parent="." unique_id=926018338 instance=ExtResource("3_pb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -12)
 
@@ -121,4 +157,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -24)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.4, -26)
 
 [node name="Player" parent="." unique_id=2015953515 instance=ExtResource("2_player")]
-transform = Transform3D(0.83406466, 0.5044272, -0.22335926, -0.42308626, 0.8447167, 0.32779822, 0.35402563, -0.17890468, 0.9179646, 5.0800443, -1.4998994, -2.2793894)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.5)
