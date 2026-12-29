@@ -86,6 +86,36 @@ use_collision = true
 size = Vector3(2.5, 16, 66)
 material = SubResource("ShaderMaterial_1")
 
+[node name="WallSouth" type="CSGBox3D" parent="Citadel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+use_collision = true
+size = Vector3(32, 16, 2.5)
+material = SubResource("ShaderMaterial_1")
+
+[node name="WallNorth" type="CSGBox3D" parent="Citadel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -56)
+use_collision = true
+size = Vector3(32, 16, 2.5)
+material = SubResource("ShaderMaterial_1")
+
+[node name="RoofBeam1" type="CSGBox3D" parent="Citadel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.5, -10)
+use_collision = true
+size = Vector3(28, 1.4, 2.2)
+material = SubResource("ShaderMaterial_1")
+
+[node name="RoofBeam2" type="CSGBox3D" parent="Citadel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.5, -36)
+use_collision = true
+size = Vector3(28, 1.4, 2.2)
+material = SubResource("ShaderMaterial_1")
+
+[node name="EntryStep1" type="CSGBox3D" parent="Citadel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -7.8)
+use_collision = true
+size = Vector3(5, 0.5, 1.6)
+material = SubResource("ShaderMaterial_1")
+
 [node name="ArchLeft" type="CSGBox3D" parent="Citadel" unique_id=1037003324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4.2, -19.5)
 use_collision = true

@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://bast2xh113v5j"]
 
-[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/phase_bridge.tscn" id="3_pb"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="4_gate"]
@@ -39,86 +39,86 @@ shader_parameter/grid_scale = 0.5
 shader_parameter/trim_strength = 0.2
 shader_parameter/roughness_val = 0.76
 
-[node name="Level03_RelayBridge" type="Node3D"]
+[node name="Level03_RelayBridge" type="Node3D" unique_id=118904464]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=416947636]
 environment = SubResource("Environment_3")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=900209191]
 transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 22, 0)
 light_color = Color(1, 0.92, 0.82, 1)
 light_energy = 1.15
 shadow_enabled = true
 
-[node name="Structure" type="Node3D" parent="."]
+[node name="Structure" type="Node3D" parent="." unique_id=1412202301]
 
-[node name="StartDeck" type="CSGBox3D" parent="Structure"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+[node name="StartDeck" type="CSGBox3D" parent="Structure" unique_id=1115626777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3406057, -2.9186316, -2.1851242)
 use_collision = true
 size = Vector3(12, 1, 12)
 material = SubResource("ShaderMaterial_3")
 
-[node name="MidIsland" type="CSGBox3D" parent="Structure"]
+[node name="MidIsland" type="CSGBox3D" parent="Structure" unique_id=713172251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -24)
 use_collision = true
 size = Vector3(11, 1.2, 10)
 material = SubResource("ShaderMaterial_3")
 
-[node name="EndDeck" type="CSGBox3D" parent="Structure"]
+[node name="EndDeck" type="CSGBox3D" parent="Structure" unique_id=2114616166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -50)
 use_collision = true
 size = Vector3(13, 1.4, 12)
 material = SubResource("ShaderMaterial_3")
 
-[node name="CurbLeft" type="CSGBox3D" parent="Structure"]
+[node name="CurbLeft" type="CSGBox3D" parent="Structure" unique_id=350102178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.5, -24)
 use_collision = true
 size = Vector3(0.5, 0.8, 10)
 material = SubResource("ShaderMaterial_3")
 
-[node name="CurbRight" type="CSGBox3D" parent="Structure"]
+[node name="CurbRight" type="CSGBox3D" parent="Structure" unique_id=1357324329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.5, -24)
 use_collision = true
 size = Vector3(0.5, 0.8, 10)
 material = SubResource("ShaderMaterial_3")
 
-[node name="CoverBlock" type="CSGBox3D" parent="Structure"]
+[node name="CoverBlock" type="CSGBox3D" parent="Structure" unique_id=397231261]
 transform = Transform3D(0.95, 0, 0.31, 0, 1, 0, -0.31, 0, 0.95, -2.8, 1.8, -22)
 use_collision = true
 size = Vector3(1.8, 1.4, 1.5)
 material = SubResource("ShaderMaterial_3")
 
-[node name="BridgeLight" type="OmniLight3D" parent="Structure"]
+[node name="BridgeLight" type="OmniLight3D" parent="Structure" unique_id=2083326401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -24)
 light_color = Color(1, 0.9, 0.74, 1)
 light_energy = 1.6
 omni_range = 14.0
 
-[node name="PhaseBridge1" parent="." instance=ExtResource("3_pb")]
+[node name="PhaseBridge1" parent="." unique_id=926018338 instance=ExtResource("3_pb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -12)
 
-[node name="PhaseBridge2" parent="." instance=ExtResource("3_pb")]
+[node name="PhaseBridge2" parent="." unique_id=744723764 instance=ExtResource("3_pb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -37)
 
-[node name="SectorGate" parent="." instance=ExtResource("4_gate")]
+[node name="SectorGate" parent="." unique_id=280672707 instance=ExtResource("4_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -54)
 
-[node name="Cores" type="Node3D" parent="."]
+[node name="Cores" type="Node3D" parent="." unique_id=1833614711]
 
-[node name="Core1" parent="Cores" instance=ExtResource("5_core")]
+[node name="Core1" parent="Cores" unique_id=463834264 instance=ExtResource("5_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -12)
 
-[node name="Core2" parent="Cores" instance=ExtResource("5_core")]
+[node name="Core2" parent="Cores" unique_id=1906770296 instance=ExtResource("5_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.2, -24)
 
-[node name="Core3" parent="Cores" instance=ExtResource("5_core")]
+[node name="Core3" parent="Cores" unique_id=1413883133 instance=ExtResource("5_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -37)
 
-[node name="Checkpoint1" parent="." instance=ExtResource("6_cp")]
+[node name="Checkpoint1" parent="." unique_id=1314499660 instance=ExtResource("6_cp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -24)
 
-[node name="Drone1" parent="." instance=ExtResource("7_drone")]
+[node name="Drone1" parent="." unique_id=1528816710 instance=ExtResource("7_drone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.4, -26)
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.5)
+[node name="Player" parent="." unique_id=2015953515 instance=ExtResource("2_player")]
+transform = Transform3D(0.83406466, 0.5044272, -0.22335926, -0.42308626, 0.8447167, 0.32779822, 0.35402563, -0.17890468, 0.9179646, 5.0800443, -1.4998994, -2.2793894)
