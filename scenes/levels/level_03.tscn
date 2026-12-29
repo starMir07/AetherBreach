@@ -1,0 +1,80 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/phase_bridge.tscn" id="3_pb"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="4_gate"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3"]
+sky_top_color = Color(0.32, 0.38, 0.46, 1)
+sky_horizon_color = Color(0.62, 0.62, 0.58, 1)
+ground_bottom_color = Color(0.16, 0.16, 0.15, 1)
+ground_horizon_color = Color(0.38, 0.39, 0.37, 1)
+
+[sub_resource type="Sky" id="Sky_3"]
+sky_material = SubResource("ProceduralSkyMaterial_3")
+
+[sub_resource type="Environment" id="Environment_3"]
+background_mode = 2
+sky = SubResource("Sky_3")
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.5, 0.48, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.35
+fog_enabled = true
+fog_light_color = Color(0.55, 0.56, 0.54, 1)
+fog_density = 0.008
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3"]
+render_priority = 0
+shader = ExtResource("1_metal")
+shader_parameter/base_color = Color(0.28, 0.3, 0.28, 1)
+shader_parameter/trim_color = Color(0.45, 0.52, 0.44, 1)
+shader_parameter/grid_scale = 0.5
+shader_parameter/trim_strength = 0.2
+shader_parameter/roughness_val = 0.76
+
+[node name="Level03_RelayBridge" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 22, 0)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="StartDeck" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(12, 1, 12)
+material = SubResource("ShaderMaterial_3")
+
+[node name="MidIsland" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -24)
+use_collision = true
+size = Vector3(11, 1.2, 10)
+material = SubResource("ShaderMaterial_3")
+
+[node name="EndDeck" type="CSGBox3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -50)
+use_collision = true
+size = Vector3(13, 1.4, 12)
+material = SubResource("ShaderMaterial_3")
+
+[node name="PhaseBridge1" parent="." instance=ExtResource("3_pb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -12)
+
+[node name="PhaseBridge2" parent="." instance=ExtResource("3_pb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -37)
+
+[node name="SectorGate" parent="." instance=ExtResource("4_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -54)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.5)
