@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://dorpj31qdsr50"]
 
-[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Script" uid="uid://c4qyw03launlp" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Shader" uid="uid://djkdh6diyejna" path="res://shaders/energy_core.gdshader" id="1_glow"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.38
@@ -25,35 +26,42 @@ shader_parameter/glow_energy = 2.6
 radius = 0.06
 height = 0.12
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=514487099]
+script = ExtResource("1_g2els")
+walk_speed = null
+sprint_speed = null
+jump_velocity = null
+dash_speed = null
+mouse_sens = null
+fall_limit_y = null
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1806481159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="HeadPivot" type="Node3D" parent="."]
+[node name="HeadPivot" type="Node3D" parent="." unique_id=812246164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0)
 
-[node name="Camera3D" type="Camera3D" parent="HeadPivot"]
+[node name="Camera3D" type="Camera3D" parent="HeadPivot" unique_id=1206201902]
 current = true
 fov = 76.0
 
-[node name="PulseRay" type="RayCast3D" parent="HeadPivot/Camera3D"]
+[node name="PulseRay" type="RayCast3D" parent="HeadPivot/Camera3D" unique_id=1378419666]
 target_position = Vector3(0, 0, -18)
 
-[node name="Gauntlet" type="Node3D" parent="HeadPivot"]
+[node name="Gauntlet" type="Node3D" parent="HeadPivot" unique_id=1933263699]
 transform = Transform3D(0.98, 0, 0.18, 0, 1, 0, -0.18, 0, 0.98, 0.34, -0.26, -0.46)
 
-[node name="ArmMesh" type="MeshInstance3D" parent="HeadPivot/Gauntlet"]
+[node name="ArmMesh" type="MeshInstance3D" parent="HeadPivot/Gauntlet" unique_id=1723141071]
 material_override = SubResource("StandardMaterial3D_arm")
 mesh = SubResource("BoxMesh_arm")
 
-[node name="CoreGlow" type="MeshInstance3D" parent="HeadPivot/Gauntlet"]
+[node name="CoreGlow" type="MeshInstance3D" parent="HeadPivot/Gauntlet" unique_id=793406207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -0.16)
 material_override = SubResource("ShaderMaterial_core")
 mesh = SubResource("SphereMesh_core")
 
-[node name="GauntletLight" type="OmniLight3D" parent="HeadPivot/Gauntlet"]
+[node name="GauntletLight" type="OmniLight3D" parent="HeadPivot/Gauntlet" unique_id=2091604405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.24)
 light_color = Color(0.22, 0.88, 1, 1)
 light_energy = 1.8

@@ -1,13 +1,14 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Script" path="res://scripts/energy_core.gd" id="1_core_gd"]
+[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="2_glow"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_col"]
 radius = 0.85
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_core"]
 render_priority = 0
-shader = ExtResource("1_glow")
+shader = ExtResource("2_glow")
 shader_parameter/core_color = Color(0.24, 0.9, 1, 1)
 shader_parameter/pulse_speed = 3.2
 shader_parameter/glow_energy = 2.8
@@ -16,6 +17,7 @@ shader_parameter/glow_energy = 2.8
 size = Vector3(0.55, 0.95, 0.55)
 
 [node name="EnergyCore" type="Area3D"]
+script = ExtResource("1_core_gd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_col")
