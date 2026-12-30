@@ -1,6 +1,6 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene format=3 uid="uid://c4pwqm7tl70kx"]
 
-[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="3_core"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
@@ -34,18 +34,14 @@ fog_density = 0.008
 frequency = 0.045
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_concrete"]
-width = 512
-height = 512
-seamless = true
 noise = SubResource("FastNoiseLite_concrete")
+seamless = true
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_concrete_nrm"]
-width = 512
-height = 512
+noise = SubResource("FastNoiseLite_concrete")
 seamless = true
 as_normal_map = true
 bump_strength = 4.5
-noise = SubResource("FastNoiseLite_concrete")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_concrete"]
 albedo_color = Color(0.42, 0.39, 0.36, 1)
@@ -64,101 +60,101 @@ shader_parameter/grid_scale = 0.5
 shader_parameter/trim_strength = 0.25
 shader_parameter/roughness_val = 0.7
 
-[node name="Level04_FoundryHall" type="Node3D"]
+[node name="Level04_FoundryHall" type="Node3D" unique_id=735669808]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1038920911]
 environment = SubResource("Environment_4")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1160344682]
 transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 22, 0)
 light_color = Color(1, 0.9, 0.78, 1)
 light_energy = 1.2
 shadow_enabled = true
 
-[node name="Foundry" type="Node3D" parent="."]
+[node name="Foundry" type="Node3D" parent="." unique_id=1138124119]
 
-[node name="WestEntryDeck" type="CSGBox3D" parent="Foundry"]
+[node name="WestEntryDeck" type="CSGBox3D" parent="Foundry" unique_id=1664474844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(12, 1, 12)
 material = SubResource("StandardMaterial3D_concrete")
 
-[node name="EastBridge" type="CSGBox3D" parent="Foundry"]
+[node name="EastBridge" type="CSGBox3D" parent="Foundry" unique_id=1777429441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.2, 0)
 use_collision = true
 size = Vector3(16, 0.9, 5.5)
 material = SubResource("ShaderMaterial_trim")
 
-[node name="EastFoundryBay" type="CSGBox3D" parent="Foundry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.0, -8)
+[node name="EastFoundryBay" type="CSGBox3D" parent="Foundry" unique_id=1955090830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1, -8)
 use_collision = true
 size = Vector3(15, 1.4, 22)
 material = SubResource("StandardMaterial3D_concrete")
 
-[node name="NorthStep" type="CSGBox3D" parent="Foundry"]
+[node name="NorthStep" type="CSGBox3D" parent="Foundry" unique_id=2017787916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.8, -22)
 use_collision = true
-size = Vector3(7, 1.0, 6)
+size = Vector3(7, 1, 6)
 material = SubResource("ShaderMaterial_trim")
 
-[node name="NorthExitDeck" type="CSGBox3D" parent="Foundry"]
+[node name="NorthExitDeck" type="CSGBox3D" parent="Foundry" unique_id=388513141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.5, -34)
 use_collision = true
 size = Vector3(13, 1.4, 13)
 material = SubResource("StandardMaterial3D_concrete")
 
-[node name="FoundryCover" type="CSGBox3D" parent="Foundry"]
+[node name="FoundryCover" type="CSGBox3D" parent="Foundry" unique_id=364321017]
 transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 25, 2.4, -7)
 use_collision = true
 size = Vector3(2.2, 1.6, 2.2)
 material = SubResource("ShaderMaterial_trim")
 
-[node name="WallOuterWest" type="CSGBox3D" parent="Foundry"]
+[node name="WallOuterWest" type="CSGBox3D" parent="Foundry" unique_id=2087406283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5, 0)
 use_collision = true
 size = Vector3(2.5, 16, 18)
 material = SubResource("StandardMaterial3D_concrete")
 
-[node name="WallOuterEast" type="CSGBox3D" parent="Foundry"]
+[node name="WallOuterEast" type="CSGBox3D" parent="Foundry" unique_id=1522258709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 5, -18)
 use_collision = true
 size = Vector3(2.5, 16, 54)
 material = SubResource("StandardMaterial3D_concrete")
 
-[node name="WallOuterSouth" type="CSGBox3D" parent="Foundry"]
+[node name="WallOuterSouth" type="CSGBox3D" parent="Foundry" unique_id=471331126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 5, 8)
 use_collision = true
 size = Vector3(48, 16, 2.5)
 material = SubResource("StandardMaterial3D_concrete")
 
-[node name="WallOuterNorth" type="CSGBox3D" parent="Foundry"]
+[node name="WallOuterNorth" type="CSGBox3D" parent="Foundry" unique_id=2109773148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 5, -42)
 use_collision = true
 size = Vector3(20, 16, 2.5)
 material = SubResource("StandardMaterial3D_concrete")
 
-[node name="Laser1" parent="." instance=ExtResource("7_las")]
+[node name="Laser1" parent="." unique_id=1690021660 instance=ExtResource("7_las")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 1.4, 0)
 
-[node name="Cores" type="Node3D" parent="."]
+[node name="Cores" type="Node3D" parent="." unique_id=1278201250]
 
-[node name="Core1" parent="Cores" instance=ExtResource("3_core")]
+[node name="Core1" parent="Cores" unique_id=741349957 instance=ExtResource("3_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.4, 0)
 
-[node name="Core2" parent="Cores" instance=ExtResource("3_core")]
+[node name="Core2" parent="Cores" unique_id=625448794 instance=ExtResource("3_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.6, -8)
 
-[node name="Core3" parent="Cores" instance=ExtResource("3_core")]
+[node name="Core3" parent="Cores" unique_id=1735938746 instance=ExtResource("3_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.1, -32)
 
-[node name="Checkpoint1" parent="." instance=ExtResource("4_cp")]
+[node name="Checkpoint1" parent="." unique_id=1920936096 instance=ExtResource("4_cp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.7, 0)
 
-[node name="HeavyWarden1" parent="." instance=ExtResource("6_warden")]
+[node name="HeavyWarden1" parent="." unique_id=1756349384 instance=ExtResource("6_warden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.7, -11)
 
-[node name="SectorGate" parent="." instance=ExtResource("5_gate")]
+[node name="SectorGate" parent="." unique_id=152818007 instance=ExtResource("5_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.2, -38)
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=1226186210 instance=ExtResource("2_player")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0.2, 0)

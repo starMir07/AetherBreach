@@ -1,0 +1,162 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="3_core"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/moving_lift.tscn" id="6_lift"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/heavy_warden.tscn" id="7_warden"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/sentinel_drone.tscn" id="8_drone"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5"]
+sky_top_color = Color(0.28, 0.34, 0.42, 1)
+sky_horizon_color = Color(0.55, 0.58, 0.62, 1)
+ground_bottom_color = Color(0.14, 0.15, 0.17, 1)
+ground_horizon_color = Color(0.36, 0.38, 0.4, 1)
+
+[sub_resource type="Sky" id="Sky_5"]
+sky_material = SubResource("ProceduralSkyMaterial_5")
+
+[sub_resource type="Environment" id="Environment_5"]
+background_mode = 2
+sky = SubResource("Sky_5")
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.48, 0.52, 1)
+ambient_light_energy = 0.78
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.35
+fog_enabled = true
+fog_light_color = Color(0.48, 0.5, 0.52, 1)
+fog_density = 0.008
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_shaft"]
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_shaft"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("FastNoiseLite_shaft")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_shaft_nrm"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+noise = SubResource("FastNoiseLite_shaft")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shaft_concrete"]
+albedo_color = Color(0.36, 0.37, 0.39, 1)
+albedo_texture = SubResource("NoiseTexture2D_shaft")
+roughness = 0.86
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_shaft_nrm")
+uv1_scale = Vector3(5, 5, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5"]
+render_priority = 0
+shader = ExtResource("1_metal")
+shader_parameter/base_color = Color(0.24, 0.26, 0.28, 1)
+shader_parameter/trim_color = Color(0.46, 0.5, 0.44, 1)
+shader_parameter/grid_scale = 0.5
+shader_parameter/trim_strength = 0.22
+shader_parameter/roughness_val = 0.72
+
+[node name="Level05_VentilationShaft" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 32, 0)
+light_color = Color(1, 0.94, 0.86, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Shaft" type="Node3D" parent="."]
+
+[node name="BaseFloor" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(24, 1, 24)
+material = SubResource("StandardMaterial3D_shaft_concrete")
+
+[node name="LedgeEast" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.2, -4)
+use_collision = true
+size = Vector3(7, 1, 8)
+material = SubResource("ShaderMaterial_5")
+
+[node name="LedgeNorth" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -8)
+use_collision = true
+size = Vector3(9, 1, 7)
+material = SubResource("StandardMaterial3D_shaft_concrete")
+
+[node name="LedgeWest" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 7.4, 2)
+use_collision = true
+size = Vector3(7, 1, 9)
+material = SubResource("ShaderMaterial_5")
+
+[node name="TopPlatform" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.0, 6)
+use_collision = true
+size = Vector3(14, 1.4, 10)
+material = SubResource("StandardMaterial3D_shaft_concrete")
+
+[node name="WallNorth" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, -13)
+use_collision = true
+size = Vector3(28, 26, 2)
+material = SubResource("StandardMaterial3D_shaft_concrete")
+
+[node name="WallSouth" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 13)
+use_collision = true
+size = Vector3(28, 26, 2)
+material = SubResource("StandardMaterial3D_shaft_concrete")
+
+[node name="WallWest" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 11, 0)
+use_collision = true
+size = Vector3(2, 26, 28)
+material = SubResource("StandardMaterial3D_shaft_concrete")
+
+[node name="WallEast" type="CSGBox3D" parent="Shaft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 11, 0)
+use_collision = true
+size = Vector3(2, 26, 28)
+material = SubResource("StandardMaterial3D_shaft_concrete")
+
+[node name="ShaftLift" parent="." instance=ExtResource("6_lift")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 7.6, 9)
+
+[node name="Cores" type="Node3D" parent="."]
+
+[node name="Core1" parent="Cores" instance=ExtResource("3_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.6, -4)
+
+[node name="Core2" parent="Cores" instance=ExtResource("3_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, -8)
+
+[node name="Core3" parent="Cores" instance=ExtResource("3_core")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 8.8, 2)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("4_cp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3, -8)
+
+[node name="Drone1" parent="." instance=ExtResource("8_drone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, -4)
+
+[node name="HeavyWarden1" parent="." instance=ExtResource("7_warden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 13.7, 5)
+
+[node name="SectorGate" parent="." instance=ExtResource("5_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.7, 9.5)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 6)
