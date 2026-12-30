@@ -94,37 +94,37 @@ light_color = Color(1, 0.9, 0.74, 1)
 light_energy = 1.6
 omni_range = 14.0
 
-[node name="WallWest" type="CSGBox3D" parent="Structure"]
+[node name="WallWest" type="CSGBox3D" parent="Structure" unique_id=1163461275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 5, -25)
 use_collision = true
 size = Vector3(2.5, 16, 68)
 material = SubResource("ShaderMaterial_3")
 
-[node name="WallEast" type="CSGBox3D" parent="Structure"]
+[node name="WallEast" type="CSGBox3D" parent="Structure" unique_id=340862821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5, -25)
 use_collision = true
 size = Vector3(2.5, 16, 68)
 material = SubResource("ShaderMaterial_3")
 
-[node name="WallSouth" type="CSGBox3D" parent="Structure"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+[node name="WallSouth" type="CSGBox3D" parent="Structure" unique_id=1602699400]
+transform = Transform3D(0.12868144, -0.30684054, 0.9430218, 0.9283481, -0.29712227, -0.22335687, 0.34872776, 0.90419424, 0.24662073, 6.481436, 2.4752605, 6.0078597)
 use_collision = true
 size = Vector3(28, 16, 2.5)
 material = SubResource("ShaderMaterial_3")
 
-[node name="WallNorth" type="CSGBox3D" parent="Structure"]
+[node name="WallNorth" type="CSGBox3D" parent="Structure" unique_id=262973426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -58)
 use_collision = true
 size = Vector3(28, 16, 2.5)
 material = SubResource("ShaderMaterial_3")
 
-[node name="RoofBeam1" type="CSGBox3D" parent="Structure"]
+[node name="RoofBeam1" type="CSGBox3D" parent="Structure" unique_id=1680617101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -14)
 use_collision = true
 size = Vector3(24, 1.4, 2.2)
 material = SubResource("ShaderMaterial_3")
 
-[node name="RoofBeam2" type="CSGBox3D" parent="Structure"]
+[node name="RoofBeam2" type="CSGBox3D" parent="Structure" unique_id=1431436802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -38)
 use_collision = true
 size = Vector3(24, 1.4, 2.2)
@@ -157,4 +157,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -24)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.4, -26)
 
 [node name="Player" parent="." unique_id=2015953515 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.5)
+transform = Transform3D(0.51288503, -0.33650547, 0.78975487, 0.8213951, 0.45976225, -0.33753368, -0.24951741, 0.82181704, 0.51220953, 7.543298, -0.3918789, -1.2524724)
