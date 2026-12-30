@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_key"]
+size = Vector3(1.1, 0.9, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_card"]
+albedo_color = Color(0.86, 0.64, 0.22, 1)
+metallic = 0.6
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_card"]
+size = Vector3(0.45, 0.06, 0.68)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_strip"]
+render_priority = 0
+shader = ExtResource("1_glow")
+shader_parameter/core_color = Color(1, 0.72, 0.24, 1)
+shader_parameter/pulse_speed = 2.4
+shader_parameter/glow_energy = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_strip"]
+size = Vector3(0.12, 0.07, 0.68)
+
+[node name="Keycard" type="Area3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_key")
+
+[node name="CardMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.96, 0.26, 0, -0.26, 0.96, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_card")
+mesh = SubResource("BoxMesh_card")
+
+[node name="Stripe" type="MeshInstance3D" parent="CardMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.005, 0)
+material_override = SubResource("ShaderMaterial_strip")
+mesh = SubResource("BoxMesh_strip")
+
+[node name="CardLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(1, 0.76, 0.32, 1)
+light_energy = 1.2
+omni_range = 4.5
