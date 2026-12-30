@@ -158,3 +158,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, -75)
 
 [node name="Player" parent="." unique_id=1390404668 instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.768481, -0.6531252, 1.5186493)
+walk_speed = 6.5
+sprint_speed = 10.2
+jump_velocity = 8.2
+dash_speed = 19.0
+mouse_sens = 0.0022
+fall_limit_y = -22.0
