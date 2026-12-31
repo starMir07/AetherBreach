@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://dimeb232g0e5l"]
 
-[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Shader" uid="uid://djkdh6diyejna" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Script" uid="uid://c0tvob73nly0k" path="res://scripts/auto_door.gd" id="1_gu3vc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]
 size = Vector3(3.2, 3.4, 0.45)
@@ -34,34 +35,35 @@ shader_parameter/glow_energy = 2.0
 [sub_resource type="BoxMesh" id="BoxMesh_lock"]
 size = Vector3(0.45, 0.25, 0.44)
 
-[node name="AutoDoor" type="StaticBody3D"]
+[node name="AutoDoor" type="StaticBody3D" unique_id=1432668489]
+script = ExtResource("1_gu3vc")
 
-[node name="DoorCollision" type="CollisionShape3D" parent="."]
+[node name="DoorCollision" type="CollisionShape3D" parent="." unique_id=1108896882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 shape = SubResource("BoxShape3D_door")
 
-[node name="TriggerZone" type="Area3D" parent="."]
+[node name="TriggerZone" type="Area3D" parent="." unique_id=1484316798]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerZone"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerZone" unique_id=1019807917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 shape = SubResource("BoxShape3D_trig")
 
-[node name="LeftPost" type="MeshInstance3D" parent="."]
+[node name="LeftPost" type="MeshInstance3D" parent="." unique_id=1190768853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.9, 0)
 material_override = SubResource("StandardMaterial3D_frame")
 mesh = SubResource("BoxMesh_pillar")
 
-[node name="RightPost" type="MeshInstance3D" parent="."]
+[node name="RightPost" type="MeshInstance3D" parent="." unique_id=228559276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.9, 0)
 material_override = SubResource("StandardMaterial3D_frame")
 mesh = SubResource("BoxMesh_pillar")
 
-[node name="DoorPanel" type="MeshInstance3D" parent="."]
+[node name="DoorPanel" type="MeshInstance3D" parent="." unique_id=1703896297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 material_override = SubResource("StandardMaterial3D_panel")
 mesh = SubResource("BoxMesh_panel")
 
-[node name="StatusLamp" type="MeshInstance3D" parent="."]
+[node name="StatusLamp" type="MeshInstance3D" parent="." unique_id=1935602052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 0)
 material_override = SubResource("ShaderMaterial_lock")
 mesh = SubResource("BoxMesh_lock")
