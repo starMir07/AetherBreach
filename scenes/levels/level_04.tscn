@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://c4pwqm7tl70kx"]
 
 [ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://dorpj31qdsr50" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="3_core"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/heavy_warden.tscn" id="6_warden"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/laser_grid.tscn" id="7_las"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard.tscn" id="8_key"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/auto_door.tscn" id="9_door"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4"]
 sky_top_color = Color(0.38, 0.36, 0.34, 1)
@@ -110,7 +112,7 @@ size = Vector3(2.2, 1.6, 2.2)
 material = SubResource("ShaderMaterial_trim")
 
 [node name="WallOuterWest" type="CSGBox3D" parent="Foundry" unique_id=2087406283]
-transform = Transform3D(1, 0, 0, 0, -0.31147906, 0.950253, 0, -0.950253, -0.31147906, -3.2808714, 8.456508, -3.3552828)
+transform = Transform3D(0.9488594, -0.17794444, -0.26077273, 0.30723548, 0.33049667, 0.8924009, -0.072613254, -0.9268805, 0.3682653, -3.2808714, 8.456508, -3.3552828)
 use_collision = true
 size = Vector3(2.5, 16, 13.719727)
 material = SubResource("StandardMaterial3D_concrete")
@@ -122,7 +124,7 @@ size = Vector3(2.5, 16, 54)
 material = SubResource("StandardMaterial3D_concrete")
 
 [node name="WallOuterSouth" type="CSGBox3D" parent="Foundry" unique_id=471331126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 5, 8)
+transform = Transform3D(-0.73735225, 0, 0.67550844, 0, 1, 0, -0.67550844, 0, -0.73735225, 14, 5, 8)
 use_collision = true
 size = Vector3(48, 16, 2.5)
 material = SubResource("StandardMaterial3D_concrete")
@@ -148,10 +150,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.6, -8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.1, -32)
 
 [node name="Checkpoint1" parent="." unique_id=1920936096 instance=ExtResource("4_cp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.7, 0)
+transform = Transform3D(0.93527186, 0.27988255, 0.2166386, -0.32277465, 0.925606, 0.19766131, -0.14520001, -0.25479254, 0.9560323, 28, 1.7, 0)
 
 [node name="HeavyWarden1" parent="." unique_id=1756349384 instance=ExtResource("6_warden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.7, -11)
+
+[node name="Keycard1" parent="." instance=ExtResource("8_key")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.9, -14)
+
+[node name="AutoDoor1" parent="." instance=ExtResource("9_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.2, -29.5)
 
 [node name="SectorGate" parent="." unique_id=152818007 instance=ExtResource("5_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.2, -38)

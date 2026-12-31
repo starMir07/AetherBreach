@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/prefabs/moving_lift.tscn" id="6_lift"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/heavy_warden.tscn" id="7_warden"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/sentinel_drone.tscn" id="8_drone"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard.tscn" id="9_key"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/auto_door.tscn" id="10_door"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5"]
 sky_top_color = Color(0.28, 0.34, 0.42, 1)
@@ -154,6 +156,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.8, -4)
 
 [node name="HeavyWarden1" parent="." instance=ExtResource("7_warden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 13.7, 5)
+
+[node name="Keycard1" parent="." instance=ExtResource("9_key")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 8.1, 4.5)
+
+[node name="AutoDoor1" parent="." instance=ExtResource("10_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.7, 4)
 
 [node name="SectorGate" parent="." instance=ExtResource("5_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.7, 9.5)

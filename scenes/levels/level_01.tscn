@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/sentinel_drone.tscn" id="6_drone"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard.tscn" id="7_key"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/auto_door.tscn" id="8_door"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/hint_terminal.tscn" id="9_term"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 sky_top_color = Color(0.36, 0.48, 0.62, 1)
@@ -173,7 +176,7 @@ omni_range = 14.0
 [node name="Cores" type="Node3D" parent="." unique_id=432443456]
 
 [node name="Core1" parent="Cores" unique_id=729955709 instance=ExtResource("3_core")]
-transform = Transform3D(-0.19929822, -0.09619592, 0.9752059, 0.5970984, 0.77717227, 0.19868758, -0.77701586, 0.621892, -0.09745062, -35.193832, -0.3612712, 14.000399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -13)
 
 [node name="Core2" parent="Cores" unique_id=1693578743 instance=ExtResource("3_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.6, -28)
@@ -187,8 +190,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -23)
 [node name="Drone1" parent="." unique_id=274050173 instance=ExtResource("6_drone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -28)
 
+[node name="HintTerminal1" parent="." instance=ExtResource("9_term")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 1.5)
+
+[node name="Keycard1" parent="." instance=ExtResource("7_key")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.1, -32)
+
+[node name="AutoDoor1" parent="." instance=ExtResource("8_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -42.5)
+
 [node name="SectorGate" parent="." unique_id=1393805826 instance=ExtResource("5_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -52)
 
 [node name="Player" parent="." unique_id=1457323447 instance=ExtResource("2_player")]
-transform = Transform3D(0.034519594, 0.5783755, -0.81504, -0.9930103, 0.11194956, 0.037385568, 0.11286631, 0.8080528, 0.5781974, -49.044197, 0.080167115, 22.120283)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)
