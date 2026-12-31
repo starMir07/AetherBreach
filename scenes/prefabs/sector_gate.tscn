@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://dj3hjyyxdne82"]
 
-[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Shader" uid="uid://djkdh6diyejna" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Script" uid="uid://od7xwa65cvce" path="res://scripts/sector_gate.gd" id="1_t66rj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gate"]
 size = Vector3(3.2, 3.8, 1.4)
@@ -26,33 +27,34 @@ shader_parameter/glow_energy = 2.8
 [sub_resource type="BoxMesh" id="BoxMesh_core"]
 size = Vector3(2.8, 3.3, 0.2)
 
-[node name="SectorGate" type="Area3D"]
+[node name="SectorGate" type="Area3D" unique_id=948901270]
+script = ExtResource("1_t66rj")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=224224379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
 shape = SubResource("BoxShape3D_gate")
 
-[node name="LeftPillar" type="MeshInstance3D" parent="."]
+[node name="LeftPillar" type="MeshInstance3D" parent="." unique_id=1461511753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 2, 0)
 material_override = SubResource("StandardMaterial3D_frame")
 mesh = SubResource("BoxMesh_pillar")
 
-[node name="RightPillar" type="MeshInstance3D" parent="."]
+[node name="RightPillar" type="MeshInstance3D" parent="." unique_id=1731329389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 2, 0)
 material_override = SubResource("StandardMaterial3D_frame")
 mesh = SubResource("BoxMesh_pillar")
 
-[node name="Lintel" type="MeshInstance3D" parent="."]
+[node name="Lintel" type="MeshInstance3D" parent="." unique_id=596846364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0)
 material_override = SubResource("StandardMaterial3D_frame")
 mesh = SubResource("BoxMesh_top")
 
-[node name="GateField" type="MeshInstance3D" parent="."]
+[node name="GateField" type="MeshInstance3D" parent="." unique_id=2089269545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 material_override = SubResource("ShaderMaterial_portal")
 mesh = SubResource("BoxMesh_core")
 
-[node name="GateLight" type="OmniLight3D" parent="."]
+[node name="GateLight" type="OmniLight3D" parent="." unique_id=844442203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0.9)
 light_color = Color(0.22, 0.95, 0.55, 1)
 light_energy = 2.8
