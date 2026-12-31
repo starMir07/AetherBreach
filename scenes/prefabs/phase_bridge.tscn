@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://bnodhjn26q412"]
 
-[ext_resource type="Shader" path="res://shaders/phase_hologram.gdshader" id="1_holo"]
+[ext_resource type="Script" uid="uid://dsna4kquirfr1" path="res://scripts/phase_bridge.gd" id="1_b06qh"]
+[ext_resource type="Shader" uid="uid://cht8t4r88oiha" path="res://shaders/phase_hologram.gdshader" id="1_holo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pb"]
 size = Vector3(4, 0.4, 8)
@@ -14,11 +15,13 @@ shader_parameter/active_alpha = 0.78
 [sub_resource type="BoxMesh" id="BoxMesh_pb"]
 size = Vector3(4, 0.4, 8)
 
-[node name="PhaseBridge" type="StaticBody3D"]
+[node name="PhaseBridge" type="StaticBody3D" unique_id=1497866266]
+script = ExtResource("1_b06qh")
+always_solid = null
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068231911]
 shape = SubResource("BoxShape3D_pb")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1675928028]
 material_override = SubResource("ShaderMaterial_pb")
 mesh = SubResource("BoxMesh_pb")

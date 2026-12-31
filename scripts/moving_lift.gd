@@ -16,35 +16,36 @@ func _ready() -> void:
 	_origin = global_position
 	_active = start_active
 	sync_to_physics = true
-	
-	
-	func activate() -> void:
-		_active = true
-		
-		
-		func deactivate() -> void:
-			_active = false
-			
-			
-			func _physics_process(delta: float) -> void:
-				if not _active or travel_time <= 0.05:
-					return
-					
-					if _wait > 0.0:
-						_wait -= deltareturn
-						
-						if _going_up:
-							_progress += delta / travel_time
-							if _progress >= 1.0:
-								_progress = 1.0
-								_going_up = false
-								_wait = pause_time
-								else:
-									_progress -= delta / travel_time
-									if _progress <= 0.0:
-										_progress = 0.0
-										_going_up = true
-										_wait = pause_time
-										
-										var eased: float = smoothstep(0.0, 1.0, _progress)
-										global_position = _origin.lerp(_origin + move_offset, eased)
+
+
+func activate() -> void:
+	_active = true
+
+
+func deactivate() -> void:
+	_active = false
+
+
+func _physics_process(delta: float) -> void:
+	if not _active or travel_time <= 0.05:
+		return
+
+	if _wait > 0.0:
+		_wait -= delta
+		return
+
+	if _going_up:
+		_progress += delta / travel_time
+		if _progress >= 1.0:
+			_progress = 1.0
+			_going_up = false
+			_wait = pause_time
+	else:
+		_progress -= delta / travel_time
+		if _progress <= 0.0:
+			_progress = 0.0
+			_going_up = true
+			_wait = pause_time
+
+	var eased: float = smoothstep(0.0, 1.0, _progress)
+	global_position = _origin.lerp(_origin + move_offset, eased)
