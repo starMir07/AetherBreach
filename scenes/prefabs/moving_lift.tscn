@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://r647fv1nphgh"]
 
-[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="Script" uid="uid://bpo4cjerhhnvf" path="res://scripts/moving_lift.gd" id="1_f6on4"]
+[ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lift"]
 size = Vector3(4.5, 0.6, 4.5)
@@ -10,16 +11,23 @@ render_priority = 0
 shader = ExtResource("1_metal")
 shader_parameter/base_color = Color(0.18, 0.22, 0.28, 1)
 shader_parameter/trim_color = Color(0.24, 0.85, 1, 1)
+shader_parameter/grid_scale = 0.5
 shader_parameter/trim_strength = 0.85
+shader_parameter/roughness_val = 0.48
 
 [sub_resource type="BoxMesh" id="BoxMesh_lift"]
 size = Vector3(4.5, 0.6, 4.5)
 
-[node name="MovingLift" type="AnimatableBody3D"]
+[node name="MovingLift" type="AnimatableBody3D" unique_id=95656799]
+script = ExtResource("1_f6on4")
+move_offset = null
+travel_time = null
+pause_time = null
+start_active = null
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=624384985]
 shape = SubResource("BoxShape3D_lift")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=66802887]
 material_override = SubResource("ShaderMaterial_lift")
 mesh = SubResource("BoxMesh_lift")
