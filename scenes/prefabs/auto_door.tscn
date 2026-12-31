@@ -37,6 +37,9 @@ size = Vector3(0.45, 0.25, 0.44)
 
 [node name="AutoDoor" type="StaticBody3D" unique_id=1432668489]
 script = ExtResource("1_gu3vc")
+requires_keycard = null
+slide_height = null
+slide_speed = null
 
 [node name="DoorCollision" type="CollisionShape3D" parent="." unique_id=1108896882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
