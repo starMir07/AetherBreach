@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://bjtcc4vpdu55r"]
 
-[ext_resource type="Shader" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="Script" uid="uid://mks6gmfubq57" path="res://scripts/main_menu.gd" id="1_wu84c"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="2_core"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/heavy_warden.tscn" id="3_warden"]
+[ext_resource type="PackedScene" uid="uid://b18282s6we287" path="res://scenes/prefabs/heavy_warden.tscn" id="3_warden"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_menu"]
 sky_top_color = Color(0.3, 0.38, 0.48, 1)
@@ -30,18 +31,14 @@ fog_density = 0.008
 frequency = 0.045
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_menu"]
-width = 512
-height = 512
-seamless = true
 noise = SubResource("FastNoiseLite_menu")
+seamless = true
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_menu_nrm"]
-width = 512
-height = 512
+noise = SubResource("FastNoiseLite_menu")
 seamless = true
 as_normal_map = true
 bump_strength = 4.2
-noise = SubResource("FastNoiseLite_menu")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
 albedo_color = Color(0.4, 0.38, 0.35, 1)
@@ -60,49 +57,50 @@ shader_parameter/grid_scale = 0.5
 shader_parameter/trim_strength = 0.22
 shader_parameter/roughness_val = 0.75
 
-[node name="MainMenu" type="Node3D"]
+[node name="MainMenu" type="Node3D" unique_id=1020980835]
+script = ExtResource("1_wu84c")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=196174335]
 environment = SubResource("Environment_menu")
 
-[node name="SunLight" type="DirectionalLight3D" parent="."]
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=60948270]
 transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 18, 0)
 light_color = Color(1, 0.92, 0.8, 1)
 light_energy = 1.2
 shadow_enabled = true
 
-[node name="Diorama" type="Node3D" parent="."]
+[node name="Diorama" type="Node3D" parent="." unique_id=1487573862]
 
-[node name="CourtyardBase" type="CSGBox3D" parent="Diorama"]
+[node name="CourtyardBase" type="CSGBox3D" parent="Diorama" unique_id=169033852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
 size = Vector3(16, 1.2, 16)
 material = SubResource("StandardMaterial3D_stone")
 
-[node name="Pedestal" type="CSGBox3D" parent="Diorama"]
+[node name="Pedestal" type="CSGBox3D" parent="Diorama" unique_id=781335747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 size = Vector3(4.5, 1.2, 4.5)
 material = SubResource("ShaderMaterial_trim")
 
-[node name="PillarLeft" type="CSGBox3D" parent="Diorama"]
+[node name="PillarLeft" type="CSGBox3D" parent="Diorama" unique_id=2129112490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.2, -3.5)
 size = Vector3(1.6, 6.4, 1.6)
 material = SubResource("StandardMaterial3D_stone")
 
-[node name="PillarRight" type="CSGBox3D" parent="Diorama"]
+[node name="PillarRight" type="CSGBox3D" parent="Diorama" unique_id=1040526697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.2, -3.5)
 size = Vector3(1.6, 6.4, 1.6)
 material = SubResource("StandardMaterial3D_stone")
 
-[node name="EnergyCore" parent="Diorama" instance=ExtResource("2_core")]
+[node name="EnergyCore" parent="Diorama" unique_id=1628781522 instance=ExtResource("2_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 
-[node name="HeavyWarden" parent="Diorama" instance=ExtResource("3_warden")]
+[node name="HeavyWarden" parent="Diorama" unique_id=475231515 instance=ExtResource("3_warden")]
 transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 3.2, 0, 2.2)
 
-[node name="DioramaPivot" type="Node3D" parent="."]
+[node name="DioramaPivot" type="Node3D" parent="." unique_id=559264977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 
-[node name="Camera3D" type="Camera3D" parent="DioramaPivot"]
+[node name="Camera3D" type="Camera3D" parent="DioramaPivot" unique_id=1062990127]
 transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 3.4, 12.5)
 current = true
 fov = 58.0
