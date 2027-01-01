@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://bkaf84utkcl2p"]
 
-[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Script" uid="uid://dho25teejfapb" path="res://scripts/sentinel_drone.gd" id="1_axahy"]
+[ext_resource type="Shader" uid="uid://djkdh6diyejna" path="res://shaders/energy_core.gdshader" id="1_glow"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_body"]
 radius = 0.65
@@ -31,30 +32,36 @@ shader_parameter/glow_energy = 3.0
 radius = 0.22
 height = 0.44
 
-[node name="SentinelDrone" type="CharacterBody3D"]
+[node name="SentinelDrone" type="CharacterBody3D" unique_id=803726311]
+script = ExtResource("1_axahy")
+patrol_offset = null
+patrol_speed = null
+chase_speed = null
+detect_range = null
+stun_duration = null
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1675617308]
 shape = SubResource("SphereShape3D_body")
 
-[node name="HitArea" type="Area3D" parent="."]
+[node name="HitArea" type="Area3D" parent="." unique_id=1035314447]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea" unique_id=1121748344]
 shape = SubResource("SphereShape3D_hit")
 
-[node name="Hull" type="MeshInstance3D" parent="."]
+[node name="Hull" type="MeshInstance3D" parent="." unique_id=1369885057]
 material_override = SubResource("StandardMaterial3D_shell")
 mesh = SubResource("SphereMesh_hull")
 
-[node name="Wings" type="MeshInstance3D" parent="."]
+[node name="Wings" type="MeshInstance3D" parent="." unique_id=1060947146]
 material_override = SubResource("StandardMaterial3D_shell")
 mesh = SubResource("BoxMesh_wing")
 
-[node name="Eye" type="MeshInstance3D" parent="."]
+[node name="Eye" type="MeshInstance3D" parent="." unique_id=1724359151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45)
 material_override = SubResource("ShaderMaterial_eye")
 mesh = SubResource("SphereMesh_eye")
 
-[node name="EyeLight" type="OmniLight3D" parent="."]
+[node name="EyeLight" type="OmniLight3D" parent="." unique_id=936470905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 light_color = Color(1, 0.25, 0.2, 1)
 light_energy = 2.4

@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://b18282s6we287"]
 
-[ext_resource type="Shader" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Shader" uid="uid://djkdh6diyejna" path="res://shaders/energy_core.gdshader" id="1_glow"]
+[ext_resource type="Script" uid="uid://by6nwhxdsr2e7" path="res://scripts/heavy_warden.gd" id="1_p8yk5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_warden"]
 radius = 0.6
@@ -36,54 +37,55 @@ shader_parameter/glow_energy = 2.4
 [sub_resource type="BoxMesh" id="BoxMesh_visor"]
 size = Vector3(0.62, 0.18, 0.16)
 
-[node name="HeavyWarden" type="CharacterBody3D"]
+[node name="HeavyWarden" type="CharacterBody3D" unique_id=2090071990]
+script = ExtResource("1_p8yk5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1220989789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("CapsuleShape3D_warden")
 
-[node name="HitArea" type="Area3D" parent="."]
+[node name="HitArea" type="Area3D" parent="." unique_id=213776415]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea" unique_id=56402002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 shape = SubResource("BoxShape3D_hit")
 
-[node name="Torso" type="MeshInstance3D" parent="."]
+[node name="Torso" type="MeshInstance3D" parent="." unique_id=2058406317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 material_override = SubResource("StandardMaterial3D_armor")
 mesh = SubResource("BoxMesh_torso")
 
-[node name="LegLeft" type="MeshInstance3D" parent="."]
+[node name="LegLeft" type="MeshInstance3D" parent="." unique_id=1328812836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.48, 0)
 material_override = SubResource("StandardMaterial3D_armor")
 mesh = SubResource("BoxMesh_leg")
 
-[node name="LegRight" type="MeshInstance3D" parent="."]
+[node name="LegRight" type="MeshInstance3D" parent="." unique_id=787012795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.48, 0)
 material_override = SubResource("StandardMaterial3D_armor")
 mesh = SubResource("BoxMesh_leg")
 
-[node name="ShoulderLeft" type="MeshInstance3D" parent="."]
+[node name="ShoulderLeft" type="MeshInstance3D" parent="." unique_id=594348524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.85, 0)
 material_override = SubResource("StandardMaterial3D_armor")
 mesh = SubResource("BoxMesh_shoulder")
 
-[node name="ShoulderRight" type="MeshInstance3D" parent="."]
+[node name="ShoulderRight" type="MeshInstance3D" parent="." unique_id=1265440032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 1.85, 0)
 material_override = SubResource("StandardMaterial3D_armor")
 mesh = SubResource("BoxMesh_shoulder")
 
-[node name="ShieldArm" type="MeshInstance3D" parent="."]
+[node name="ShieldArm" type="MeshInstance3D" parent="." unique_id=802418875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.25, -0.25)
 material_override = SubResource("StandardMaterial3D_armor")
 mesh = SubResource("BoxMesh_shield")
 
-[node name="Visor" type="MeshInstance3D" parent="."]
+[node name="Visor" type="MeshInstance3D" parent="." unique_id=584225163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, -0.34)
 material_override = SubResource("ShaderMaterial_visor")
 mesh = SubResource("BoxMesh_visor")
 
-[node name="VisorLight" type="OmniLight3D" parent="."]
+[node name="VisorLight" type="OmniLight3D" parent="." unique_id=772664386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, -0.65)
 light_color = Color(1, 0.58, 0.2, 1)
 light_energy = 2.0
