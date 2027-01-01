@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://b0labavj2gfsk"]
 
 [ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://c12g4m2kocqed" path="res://scripts/level_controller.gd" id="1_r72dd"]
+[ext_resource type="PackedScene" uid="uid://dorpj31qdsr50" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="3_core"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/sentinel_drone.tscn" id="6_drone"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard.tscn" id="7_key"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/auto_door.tscn" id="8_door"]
+[ext_resource type="PackedScene" uid="uid://civb081scs41r" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" uid="uid://dj3hjyyxdne82" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" uid="uid://bkaf84utkcl2p" path="res://scenes/prefabs/sentinel_drone.tscn" id="6_drone"]
+[ext_resource type="PackedScene" uid="uid://rlay1r3rrje3" path="res://scenes/prefabs/keycard.tscn" id="7_key"]
+[ext_resource type="PackedScene" uid="uid://dimeb232g0e5l" path="res://scenes/prefabs/auto_door.tscn" id="8_door"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/hint_terminal.tscn" id="9_term"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
@@ -41,6 +42,7 @@ shader_parameter/trim_strength = 0.25
 shader_parameter/roughness_val = 0.72
 
 [node name="Level01_OuterBreach" type="Node3D" unique_id=1121591356]
+script = ExtResource("1_r72dd")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=849372270]
 environment = SubResource("Environment_1")
@@ -190,13 +192,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -23)
 [node name="Drone1" parent="." unique_id=274050173 instance=ExtResource("6_drone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -28)
 
-[node name="HintTerminal1" parent="." instance=ExtResource("9_term")]
+[node name="HintTerminal1" parent="." unique_id=244539677 instance=ExtResource("9_term")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 1.5)
 
-[node name="Keycard1" parent="." instance=ExtResource("7_key")]
+[node name="Keycard1" parent="." unique_id=2034437896 instance=ExtResource("7_key")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.1, -32)
 
-[node name="AutoDoor1" parent="." instance=ExtResource("8_door")]
+[node name="AutoDoor1" parent="." unique_id=88783136 instance=ExtResource("8_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -42.5)
 
 [node name="SectorGate" parent="." unique_id=1393805826 instance=ExtResource("5_gate")]

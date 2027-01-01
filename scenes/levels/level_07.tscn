@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://cb8s5n1grkvgr"]
 
+[ext_resource type="Script" uid="uid://c12g4m2kocqed" path="res://scripts/level_controller.gd" id="1_0p0qm"]
 [ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
 [ext_resource type="PackedScene" uid="uid://dorpj31qdsr50" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="3_core"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/phase_bridge.tscn" id="6_pb"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/moving_lift.tscn" id="7_lift"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/heavy_warden.tscn" id="8_warden"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/sentinel_drone.tscn" id="9_drone"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/laser_grid.tscn" id="10_las"]
+[ext_resource type="PackedScene" uid="uid://civb081scs41r" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" uid="uid://dj3hjyyxdne82" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" uid="uid://bnodhjn26q412" path="res://scenes/prefabs/phase_bridge.tscn" id="6_pb"]
+[ext_resource type="PackedScene" uid="uid://r647fv1nphgh" path="res://scenes/prefabs/moving_lift.tscn" id="7_lift"]
+[ext_resource type="PackedScene" uid="uid://b18282s6we287" path="res://scenes/prefabs/heavy_warden.tscn" id="8_warden"]
+[ext_resource type="PackedScene" uid="uid://bkaf84utkcl2p" path="res://scenes/prefabs/sentinel_drone.tscn" id="9_drone"]
+[ext_resource type="PackedScene" uid="uid://clcsgprgsvuvh" path="res://scenes/prefabs/laser_grid.tscn" id="10_las"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7"]
 sky_top_color = Color(0.28, 0.32, 0.44, 1)
@@ -64,6 +65,7 @@ shader_parameter/trim_strength = 0.24
 shader_parameter/roughness_val = 0.74
 
 [node name="Level07_FinalRooftop" type="Node3D" unique_id=1085294357]
+script = ExtResource("1_0p0qm")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=69163661]
 environment = SubResource("Environment_7")

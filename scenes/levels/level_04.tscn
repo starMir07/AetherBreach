@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://c4pwqm7tl70kx"]
 
 [ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
+[ext_resource type="Script" uid="uid://c12g4m2kocqed" path="res://scripts/level_controller.gd" id="1_yy4na"]
 [ext_resource type="PackedScene" uid="uid://dorpj31qdsr50" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="3_core"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/heavy_warden.tscn" id="6_warden"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/laser_grid.tscn" id="7_las"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard.tscn" id="8_key"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/auto_door.tscn" id="9_door"]
+[ext_resource type="PackedScene" uid="uid://civb081scs41r" path="res://scenes/prefabs/checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" uid="uid://dj3hjyyxdne82" path="res://scenes/prefabs/sector_gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" uid="uid://b18282s6we287" path="res://scenes/prefabs/heavy_warden.tscn" id="6_warden"]
+[ext_resource type="PackedScene" uid="uid://clcsgprgsvuvh" path="res://scenes/prefabs/laser_grid.tscn" id="7_las"]
+[ext_resource type="PackedScene" uid="uid://rlay1r3rrje3" path="res://scenes/prefabs/keycard.tscn" id="8_key"]
+[ext_resource type="PackedScene" uid="uid://dimeb232g0e5l" path="res://scenes/prefabs/auto_door.tscn" id="9_door"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4"]
 sky_top_color = Color(0.38, 0.36, 0.34, 1)
@@ -63,6 +64,7 @@ shader_parameter/trim_strength = 0.25
 shader_parameter/roughness_val = 0.7
 
 [node name="Level04_FoundryHall" type="Node3D" unique_id=735669808]
+script = ExtResource("1_yy4na")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1038920911]
 environment = SubResource("Environment_4")
@@ -155,10 +157,10 @@ transform = Transform3D(0.93527186, 0.27988255, 0.2166386, -0.32277465, 0.925606
 [node name="HeavyWarden1" parent="." unique_id=1756349384 instance=ExtResource("6_warden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.7, -11)
 
-[node name="Keycard1" parent="." instance=ExtResource("8_key")]
+[node name="Keycard1" parent="." unique_id=1902737918 instance=ExtResource("8_key")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.9, -14)
 
-[node name="AutoDoor1" parent="." instance=ExtResource("9_door")]
+[node name="AutoDoor1" parent="." unique_id=1307399020 instance=ExtResource("9_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.2, -29.5)
 
 [node name="SectorGate" parent="." unique_id=152818007 instance=ExtResource("5_gate")]

@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://bast2xh113v5j"]
 
+[ext_resource type="Script" uid="uid://c12g4m2kocqed" path="res://scripts/level_controller.gd" id="1_8w8tq"]
 [ext_resource type="Shader" uid="uid://dqrfqfop3vwi" path="res://shaders/citadel_metal.gdshader" id="1_metal"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/phase_bridge.tscn" id="3_pb"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/sector_gate.tscn" id="4_gate"]
+[ext_resource type="PackedScene" uid="uid://dorpj31qdsr50" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bnodhjn26q412" path="res://scenes/prefabs/phase_bridge.tscn" id="3_pb"]
+[ext_resource type="PackedScene" uid="uid://dj3hjyyxdne82" path="res://scenes/prefabs/sector_gate.tscn" id="4_gate"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/energy_core.tscn" id="5_core"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="6_cp"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/sentinel_drone.tscn" id="7_drone"]
+[ext_resource type="PackedScene" uid="uid://civb081scs41r" path="res://scenes/prefabs/checkpoint.tscn" id="6_cp"]
+[ext_resource type="PackedScene" uid="uid://bkaf84utkcl2p" path="res://scenes/prefabs/sentinel_drone.tscn" id="7_drone"]
 [ext_resource type="PackedScene" path="res://scenes/prefabs/hint_terminal.tscn" id="8_term"]
-[ext_resource type="PackedScene" path="res://scenes/prefabs/switch_board.tscn" id="9_sw"]
+[ext_resource type="PackedScene" uid="uid://dywly7xesp1ag" path="res://scenes/prefabs/switch_board.tscn" id="9_sw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3"]
 sky_top_color = Color(0.32, 0.38, 0.46, 1)
@@ -42,6 +43,7 @@ shader_parameter/trim_strength = 0.2
 shader_parameter/roughness_val = 0.76
 
 [node name="Level03_RelayBridge" type="Node3D" unique_id=118904464]
+script = ExtResource("1_8w8tq")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=416947636]
 environment = SubResource("Environment_3")
@@ -158,10 +160,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -24)
 [node name="Drone1" parent="." unique_id=1528816710 instance=ExtResource("7_drone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.4, -26)
 
-[node name="HintTerminal1" parent="." instance=ExtResource("8_term")]
+[node name="HintTerminal1" parent="." unique_id=183535095 instance=ExtResource("8_term")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1.5)
 
-[node name="SwitchBoard1" parent="." instance=ExtResource("9_sw")]
+[node name="SwitchBoard1" parent="." unique_id=1151003233 instance=ExtResource("9_sw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.1, -24)
 
 [node name="Player" parent="." unique_id=2015953515 instance=ExtResource("2_player")]
