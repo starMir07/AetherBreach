@@ -115,9 +115,9 @@ size = Vector3(2.2, 1.6, 2.2)
 material = SubResource("ShaderMaterial_trim")
 
 [node name="WallOuterWest" type="CSGBox3D" parent="Foundry" unique_id=2087406283]
-transform = Transform3D(0.9488594, -0.17794444, -0.26077273, 0.30723548, 0.33049667, 0.8924009, -0.072613254, -0.9268805, 0.3682653, -3.2808714, 8.456508, -3.3552828)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5, 0)
 use_collision = true
-size = Vector3(2.5, 16, 13.719727)
+size = Vector3(2.5, 16, 18)
 material = SubResource("StandardMaterial3D_concrete")
 
 [node name="WallOuterEast" type="CSGBox3D" parent="Foundry" unique_id=1522258709]
@@ -127,7 +127,7 @@ size = Vector3(2.5, 16, 54)
 material = SubResource("StandardMaterial3D_concrete")
 
 [node name="WallOuterSouth" type="CSGBox3D" parent="Foundry" unique_id=471331126]
-transform = Transform3D(-0.73735225, 0, 0.67550844, 0, 1, 0, -0.67550844, 0, -0.73735225, 14, 5, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 5, 8)
 use_collision = true
 size = Vector3(48, 16, 2.5)
 material = SubResource("StandardMaterial3D_concrete")

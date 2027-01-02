@@ -71,7 +71,7 @@ level_number = 6
 environment = SubResource("Environment_6")
 
 [node name="SunLight" type="DirectionalLight3D" parent="." unique_id=499520042]
-transform = Transform3D(0.86601907, -0.35343796, 0.3536843, 0, 0.7073531, 0.7068604, -0.500011, -0.61215454, 0.61258125, -592.2523, 26, 0)
+transform = Transform3D(0.86601907, -0.35343796, 0.35368437, 0, 0.7073531, 0.70686036, -0.500011, -0.61215454, 0.6125813, 0, 26, 0)
 light_color = Color(1, 0.92, 0.8, 1)
 light_energy = 1.25
 shadow_enabled = true
@@ -79,90 +79,90 @@ shadow_enabled = true
 [node name="Courtyard" type="Node3D" parent="." unique_id=504013108]
 
 [node name="SouthEntry" type="CSGBox3D" parent="Courtyard" unique_id=22203070]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(14, 1, 12)
 material = SubResource("StandardMaterial3D_limestone")
 
 [node name="WestBalcony" type="CSGBox3D" parent="Courtyard" unique_id=1328386532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -602.2523, 1.5, -18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.5, -18)
 use_collision = true
 size = Vector3(8, 1.2, 16)
 material = SubResource("ShaderMaterial_terracotta")
 
 [node name="EastLowerYard" type="CSGBox3D" parent="Courtyard" unique_id=1927677247]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -582.2523, 0.2, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.2, -20)
 use_collision = true
 size = Vector3(11, 1.2, 22)
 material = SubResource("StandardMaterial3D_limestone")
 
 [node name="CenterPillar" type="CSGBox3D" parent="Courtyard" unique_id=1644315756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 3.5, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -20)
 use_collision = true
 size = Vector3(4.5, 8, 14)
 material = SubResource("ShaderMaterial_terracotta")
 
 [node name="NorthGatehouse" type="CSGBox3D" parent="Courtyard" unique_id=1051406390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 2.5, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -40)
 use_collision = true
 size = Vector3(24, 1.4, 14)
 material = SubResource("StandardMaterial3D_limestone")
 
 [node name="WallWest" type="CSGBox3D" parent="Courtyard" unique_id=356888513]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -609.2523, 5, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 5, -20)
 use_collision = true
 size = Vector3(2.5, 14, 58)
 material = SubResource("StandardMaterial3D_limestone")
 
 [node name="WallEast" type="CSGBox3D" parent="Courtyard" unique_id=1124586278]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -574.2523, 5, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 5, -20)
 use_collision = true
 size = Vector3(2.5, 14, 58)
 material = SubResource("StandardMaterial3D_limestone")
 
 [node name="WallSouth" type="CSGBox3D" parent="Courtyard" unique_id=469734858]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 5, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
 use_collision = true
 size = Vector3(38, 14, 2.5)
 material = SubResource("StandardMaterial3D_limestone")
 
 [node name="WallNorth" type="CSGBox3D" parent="Courtyard" unique_id=2006226744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 5, -49)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -49)
 use_collision = true
 size = Vector3(38, 14, 2.5)
 material = SubResource("StandardMaterial3D_limestone")
 
 [node name="PhaseBridgeWest" parent="." unique_id=616681977 instance=ExtResource("6_pb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -602.2523, 2, -30)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -30)
 
 [node name="LaserEast" parent="." unique_id=2030163121 instance=ExtResource("9_las")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -582.2523, 1.5, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, -20)
 
 [node name="Cores" type="Node3D" parent="." unique_id=1060573546]
 
 [node name="Core1" parent="Cores" unique_id=1626918482 instance=ExtResource("3_core")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -602.2523, 3.1, -18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.1, -18)
 
 [node name="Core2" parent="Cores" unique_id=2041907700 instance=ExtResource("3_core")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -582.2523, 1.8, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.8, -14)
 
 [node name="Core3" parent="Cores" unique_id=680143405 instance=ExtResource("3_core")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -582.2523, 1.8, -26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.8, -26)
 
 [node name="Core4" parent="Cores" unique_id=1378855633 instance=ExtResource("3_core")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 4.1, -38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, -38)
 
 [node name="Checkpoint1" parent="." unique_id=2083518803 instance=ExtResource("4_cp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 3.2, -35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -35)
 
 [node name="Drone1" parent="." unique_id=514011183 instance=ExtResource("8_drone")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -602.2523, 3.4, -22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.4, -22)
 
 [node name="HeavyWarden1" parent="." unique_id=314293397 instance=ExtResource("7_warden")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -582.2523, 0.8, -22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.8, -22)
 
 [node name="SectorGate" parent="." unique_id=670198926 instance=ExtResource("5_gate")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 3.2, -45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -45)
 
 [node name="Player" parent="." unique_id=2044372189 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -592.2523, 0.2, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.5)
