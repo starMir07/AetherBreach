@@ -66,6 +66,7 @@ shader_parameter/roughness_val = 0.72
 
 [node name="Level05_VentilationShaft" type="Node3D" unique_id=258413032]
 script = ExtResource("1_nodfw")
+level_number = 5
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1369467775]
 environment = SubResource("Environment_5")

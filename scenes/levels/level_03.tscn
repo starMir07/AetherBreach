@@ -44,6 +44,7 @@ shader_parameter/roughness_val = 0.76
 
 [node name="Level03_RelayBridge" type="Node3D" unique_id=118904464]
 script = ExtResource("1_8w8tq")
+level_number = 3
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=416947636]
 environment = SubResource("Environment_3")
@@ -57,7 +58,7 @@ shadow_enabled = true
 [node name="Structure" type="Node3D" parent="." unique_id=1412202301]
 
 [node name="StartDeck" type="CSGBox3D" parent="Structure" unique_id=1115626777]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3406057, -2.9186316, -2.1851242)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(12, 1, 12)
 material = SubResource("ShaderMaterial_3")
@@ -111,7 +112,7 @@ size = Vector3(2.5, 16, 68)
 material = SubResource("ShaderMaterial_3")
 
 [node name="WallSouth" type="CSGBox3D" parent="Structure" unique_id=1602699400]
-transform = Transform3D(0.12868144, -0.30684054, 0.9430218, 0.9283481, -0.29712227, -0.22335687, 0.34872776, 0.90419424, 0.24662073, 6.481436, 2.4752605, 6.0078597)
+transform = Transform3D(0.9997597, 0.021294221, 0.0052267276, -0.02146928, 0.9991175, 0.036092628, -0.0044535473, -0.036196228, 0.9993349, 0.42857456, 2.0365858, 8.701151)
 use_collision = true
 size = Vector3(28, 16, 2.5)
 material = SubResource("ShaderMaterial_3")

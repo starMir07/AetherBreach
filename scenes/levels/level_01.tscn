@@ -116,7 +116,7 @@ size = Vector3(28, 1.4, 2.2)
 material = SubResource("ShaderMaterial_1")
 
 [node name="EntryStep1" type="CSGBox3D" parent="Citadel" unique_id=2097115511]
-transform = Transform3D(0.034519594, 0.5783755, -0.81504, -0.9930103, 0.11194956, 0.037385568, 0.11286631, 0.8080528, 0.5781974, -40.415276, -0.35718125, 15.633335)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -7.8)
 use_collision = true
 size = Vector3(5, 0.5, 1.6)
 material = SubResource("ShaderMaterial_1")

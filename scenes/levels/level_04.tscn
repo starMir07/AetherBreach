@@ -65,6 +65,7 @@ shader_parameter/roughness_val = 0.7
 
 [node name="Level04_FoundryHall" type="Node3D" unique_id=735669808]
 script = ExtResource("1_yy4na")
+level_number = 4
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1038920911]
 environment = SubResource("Environment_4")
@@ -152,7 +153,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.6, -8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.1, -32)
 
 [node name="Checkpoint1" parent="." unique_id=1920936096 instance=ExtResource("4_cp")]
-transform = Transform3D(0.93527186, 0.27988255, 0.2166386, -0.32277465, 0.925606, 0.19766131, -0.14520001, -0.25479254, 0.9560323, 28, 1.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.7, 0)
 
 [node name="HeavyWarden1" parent="." unique_id=1756349384 instance=ExtResource("6_warden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.7, -11)

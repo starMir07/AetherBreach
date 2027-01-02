@@ -43,6 +43,7 @@ shader_parameter/roughness_val = 0.78
 
 [node name="Level02_StorageYard" type="Node3D" unique_id=253999729]
 script = ExtResource("1_c6rld")
+level_number = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1522876536]
 environment = SubResource("Environment_2")
@@ -56,7 +57,7 @@ shadow_enabled = true
 [node name="Yard" type="Node3D" parent="." unique_id=828834772]
 
 [node name="StartPad" type="CSGBox3D" parent="Yard" unique_id=1612270134]
-transform = Transform3D(-0.7532608, -0.65772194, 0, 0.65772194, -0.7532608, 0, 0, 0, 1, 6.8772955, -0.91798544, -3.4968827)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(13, 1, 12)
 material = SubResource("ShaderMaterial_2")
